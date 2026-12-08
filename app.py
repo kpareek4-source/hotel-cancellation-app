@@ -9,15 +9,10 @@ import matplotlib.pyplot as plt
 st.set_page_config(page_title='Hotel Booking Cancellations', page_icon='🏨', layout='wide')
 st.title('🏨 Hotel Booking Cancellation Dashboard and Predictor')
 
-MODEL_FILE = 'cancel_model.pkl'
+MODEL_DIR = 'models'
 FEATURE_FILE = 'feature_columns.json'
 INFO_FILE = 'model_info.json'
 DATA_FILE = 'dashboard_data.csv'
-
-
-@st.cache_resource
-def load_model():
-    return joblib.load(MODEL_FILE) if os.path.exists(MODEL_FILE) else None
 
 
 @st.cache_data
@@ -25,21 +20,44 @@ def load_data():
     return pd.read_csv(DATA_FILE) if os.path.exists(DATA_FILE) else None
 
 
-model = load_model()
 feature_cols = json.load(open(FEATURE_FILE)) if os.path.exists(FEATURE_FILE) else None
 info = json.load(open(INFO_FILE)) if os.path.exists(INFO_FILE) else None
 data = load_data()
 
-if model is None or feature_cols is None or info is None or data is None:
-    st.error('❌ One of the app files is missing: cancel_model.pkl, feature_columns.json, model_info.json or dashboard_data.csv')
+if feature_cols is None or info is None or data is None:
+    st.error('❌ One of the app files is missing: feature_columns.json, model_info.json or dashboard_data.csv')
     st.stop()
+
+# ---------------- model selector (all six models)
+model_keys = list(info['models'].keys())
+best_key = info['best_model']
+st.sidebar.header('🤖 Prediction model')
+selected_key = st.sidebar.selectbox(
+    'Choose one of the 6 models', model_keys, index=model_keys.index(best_key),
+    format_func=lambda k: f"{k}  ⭐ best" if k == best_key else k)
+sel = info['models'][selected_key]
+sm = sel['metrics']
+st.sidebar.caption(f"Trained on: **{sel['training_data']}** data")
+st.sidebar.metric('Accuracy', f"{sm['Accuracy']:.1%}")
+st.sidebar.metric('Recall (cancellations caught)', f"{sm['Recall (Sensitivity)']:.1%}")
+st.sidebar.metric('ROC AUC', f"{sm['ROC AUC']:.3f}")
+if sel['training_data'] == 'Synthetic':
+    st.sidebar.warning('Trained on synthetic data only: it misses almost every real cancellation.')
+
+
+def load_selected_model(fname):
+    path = os.path.join(MODEL_DIR, fname)
+    if not os.path.exists(path):
+        st.error(f'❌ Model file not found: {path}')
+        st.stop()
+    return joblib.load(path)
 
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
           'September', 'October', 'November', 'December']
 CATEGORICAL_COLS = ['arrival_date_month', 'meal', 'country', 'market_segment', 'distribution_channel',
                     'reserved_room_type', 'deposit_type', 'customer_type']
 
-tab1, tab2, tab3 = st.tabs(['📊 Booking dashboard', '🔮 Predict a cancellation', '🏆 Model and recommendations'])
+tab1, tab2, tab3 = st.tabs(['📊 Booking dashboard', '🔮 Predict a cancellation', '🏆 Model performance'])
 
 # ------------------------------------------------------------------ DASHBOARD
 with tab1:
@@ -171,7 +189,11 @@ with tab2:
         st.warning('A booking needs at least one night.')
     elif st.button('🔍 Predict cancellation', type='primary'):
         X_pred = preprocess(raw, feature_cols)
+        with st.spinner(f'Loading {selected_key} ...'):
+            model = load_selected_model(sel['file'])
         prob = float(model.predict_proba(X_pred)[0][1])
+        del model
+        st.caption(f'Model used: **{selected_key}**' + ('  ⭐ best model' if selected_key == best_key else ''))
         pred = int(prob >= 0.5)
         r1, r2 = st.columns(2)
         r1.metric('Prediction', 'WILL CANCEL' if pred == 1 else 'WILL STAY')
@@ -187,13 +209,16 @@ with tab2:
             st.success(f'✅ Low risk of cancellation (probability {prob:.2f}). Treat this room as firm in inventory planning.')
         with st.expander('Model input after preprocessing'):
             st.dataframe(X_pred, hide_index=True)
-    st.caption('Decision rule: predicted to cancel when the probability is 0.50 or higher.')
+    st.caption('Decision rule: predicted to cancel when the probability is 0.50 or higher. Change the model in the sidebar.')
 
-# ------------------------------------------------------------------ MODEL AND RECOMMENDATIONS
+# ------------------------------------------------------------------ MODEL PERFORMANCE
 with tab3:
     st.header('Selected model')
-    st.markdown(f"**{info['model_name']}**, chosen as the best of six models (Random Forest and AdaBoost, each trained on real, synthetic, and real + synthetic data), scored on {info['test_rows']:,} real test bookings it never saw.")
-    m = info['metrics']
+    if selected_key == best_key:
+        st.markdown(f"**{selected_key}** ⭐ is the best of the six models (highest F1 on {info['test_rows']:,} real test bookings it never saw) and is the default. Pick any other model in the sidebar to compare.")
+    else:
+        st.markdown(f"**{selected_key}**, scored on {info['test_rows']:,} real test bookings it never saw. The best model is **{best_key}** ⭐.")
+    m = sm
     a1, a2, a3, a4, a5, a6 = st.columns(6)
     a1.metric('Accuracy', f"{m['Accuracy']:.1%}")
     a2.metric('Precision', f"{m['Precision']:.1%}")
@@ -205,37 +230,17 @@ with tab3:
     b1, b2 = st.columns(2)
     with b1:
         st.subheader('Confusion matrix (real test set)')
-        cm = info['confusion']
+        cm = sel['confusion']
         st.dataframe(pd.DataFrame({'Predicted: not cancelled': [cm['TN'], cm['FN']], 'Predicted: cancelled': [cm['FP'], cm['TP']]},
                                   index=['Actual: not cancelled', 'Actual: cancelled']), use_container_width=True)
         st.subheader('All six models compared')
         comp = pd.DataFrame(info['comparison'])
+        comp.insert(0, 'Best', np.where((comp['Model'] + ' | ' + comp['Training data']) == best_key, '⭐', ''))
         st.dataframe(comp, hide_index=True, use_container_width=True)
     with b2:
-        st.subheader('Top 10 drivers of cancellation')
-        imp = pd.DataFrame(info['top_features'])
+        st.subheader(f'Top 10 drivers of cancellation ({selected_key})')
+        imp = pd.DataFrame(sel['top_features'])
         fig, ax = plt.subplots(figsize=(6, 4))
         imp.iloc[::-1].plot.barh(x='Feature', y='Importance', ax=ax, color='#2e86c1', legend=False)
         ax.set_xlabel('Importance'); ax.set_ylabel('')
         st.pyplot(fig)
-
-    st.header('Business recommendations for the hotel manager')
-    recs = [
-        ("1. Use the model's probability for controlled overbooking",
-         "27.6% of clean bookings cancel, worth about €11.2 M of the €34.1 M room revenue booked. Score every new booking; add a small overbooking allowance only for rooms whose bookings score 0.7 or higher, and plan occupancy as the sum of (1 minus cancellation probability) instead of counting every booking as certain."),
-        ("2. Tighten terms on long lead bookings",
-         "Lead time is the strongest driver. Bookings made more than 6 months ahead cancel about 40% of the time, against 8.5% for bookings made within a week. Ask for a deposit on bookings made more than 90 days ahead and reconfirm them 30 days before arrival."),
-        ("3. Move demand from online travel agents to direct booking",
-         "Online TA bookings cancel at 35.4%, direct bookings at 14.8%. Offer direct booking perks (best rate, free breakfast or upgrade) and agree stricter cancellation windows with the online agencies."),
-        ("4. Engage guests before arrival",
-         "Guests who request parking never cancelled, and the cancellation rate falls from 33.4% with no special request to 5.6% with five. Send pre-arrival messages that invite parking, room preference and other requests; an engaged guest is far more likely to arrive."),
-        ("5. Review 'Non Refund' group and agency blocks",
-         "Non Refund bookings cancel 94.7% of the time: 63% of them are group bookings made through agents, about 6 months ahead. Treat these blocks as tentative in room inventory, ask agents for a names list and release unconfirmed rooms early."),
-        ("6. Watch the home market and the City Hotel",
-         "Bookings from Portugal cancel at 35.9% against 23.8% for other countries, and the City Hotel at 30.1% against 23.6% for the Resort Hotel. Apply the deposit and reconfirmation rules above first to these groups."),
-        ("7. Train on real data; do not replace it with synthetic data",
-         "Models trained only on the SDV synthetic data were no better than guessing on real bookings (recall below 6%), because the synthetic data lost the link between booking features and cancellation. Adding the synthetic rows to the real data did not improve the model either. Use synthetic data for testing and sharing, not for training this model."),
-    ]
-    for title, text in recs:
-        st.markdown(f"**{title}**")
-        st.write(text)

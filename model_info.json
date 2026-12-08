@@ -1,112 +1,6 @@
 {
-  "model_name": "AdaBoost (trained on real data)",
-  "metrics": {
-    "Accuracy": 0.8252,
-    "Precision": 0.7124,
-    "Recall (Sensitivity)": 0.6102,
-    "Specificity": 0.9067,
-    "F1": 0.6574,
-    "ROC AUC": 0.8821
-  },
-  "confusion": {
-    "TP": 2898,
-    "FP": 1170,
-    "FN": 1851,
-    "TN": 11368
-  },
+  "best_model": "AdaBoost | Real",
   "test_rows": 17287,
-  "comparison": [
-    {
-      "Model": "Random Forest",
-      "Training data": "Real",
-      "Accuracy": 0.8236,
-      "Recall (Sensitivity)": 0.5464,
-      "F1": 0.6299,
-      "ROC AUC": 0.8826
-    },
-    {
-      "Model": "AdaBoost",
-      "Training data": "Real",
-      "Accuracy": 0.8252,
-      "Recall (Sensitivity)": 0.6102,
-      "F1": 0.6574,
-      "ROC AUC": 0.8821
-    },
-    {
-      "Model": "Random Forest",
-      "Training data": "Synthetic",
-      "Accuracy": 0.7255,
-      "Recall (Sensitivity)": 0.0008,
-      "F1": 0.0017,
-      "ROC AUC": 0.6521
-    },
-    {
-      "Model": "AdaBoost",
-      "Training data": "Synthetic",
-      "Accuracy": 0.7053,
-      "Recall (Sensitivity)": 0.0575,
-      "F1": 0.0968,
-      "ROC AUC": 0.5663
-    },
-    {
-      "Model": "Random Forest",
-      "Training data": "Real + Synthetic",
-      "Accuracy": 0.8225,
-      "Recall (Sensitivity)": 0.5405,
-      "F1": 0.6259,
-      "ROC AUC": 0.8817
-    },
-    {
-      "Model": "AdaBoost",
-      "Training data": "Real + Synthetic",
-      "Accuracy": 0.8245,
-      "Recall (Sensitivity)": 0.5942,
-      "F1": 0.6504,
-      "ROC AUC": 0.8835
-    }
-  ],
-  "top_features": [
-    {
-      "Feature": "lead_time",
-      "Importance": 0.1271
-    },
-    {
-      "Feature": "required_car_parking_spaces",
-      "Importance": 0.1105
-    },
-    {
-      "Feature": "adr",
-      "Importance": 0.1092
-    },
-    {
-      "Feature": "country_PRT",
-      "Importance": 0.0797
-    },
-    {
-      "Feature": "stays_in_week_nights",
-      "Importance": 0.0455
-    },
-    {
-      "Feature": "total_of_special_requests",
-      "Importance": 0.0388
-    },
-    {
-      "Feature": "market_segment_Online TA",
-      "Importance": 0.037
-    },
-    {
-      "Feature": "market_segment_Offline TA/TO",
-      "Importance": 0.0348
-    },
-    {
-      "Feature": "stays_in_weekend_nights",
-      "Importance": 0.0278
-    },
-    {
-      "Feature": "booking_changes",
-      "Importance": 0.0219
-    }
-  ],
   "top_countries": [
     "PRT",
     "GBR",
@@ -118,5 +12,435 @@
     "BEL",
     "BRA",
     "NLD"
-  ]
+  ],
+  "comparison": [
+    {
+      "Model": "Random Forest",
+      "Training data": "Real",
+      "Accuracy": 0.8236,
+      "Precision": 0.7436,
+      "Recall (Sensitivity)": 0.5464,
+      "Specificity": 0.9286,
+      "F1": 0.6299,
+      "ROC AUC": 0.8826
+    },
+    {
+      "Model": "AdaBoost",
+      "Training data": "Real",
+      "Accuracy": 0.8252,
+      "Precision": 0.7124,
+      "Recall (Sensitivity)": 0.6102,
+      "Specificity": 0.9067,
+      "F1": 0.6574,
+      "ROC AUC": 0.8821
+    },
+    {
+      "Model": "Random Forest",
+      "Training data": "Synthetic",
+      "Accuracy": 0.7255,
+      "Precision": 1.0,
+      "Recall (Sensitivity)": 0.0008,
+      "Specificity": 1.0,
+      "F1": 0.0017,
+      "ROC AUC": 0.6521
+    },
+    {
+      "Model": "AdaBoost",
+      "Training data": "Synthetic",
+      "Accuracy": 0.7053,
+      "Precision": 0.3064,
+      "Recall (Sensitivity)": 0.0575,
+      "Specificity": 0.9507,
+      "F1": 0.0968,
+      "ROC AUC": 0.5663
+    },
+    {
+      "Model": "Random Forest",
+      "Training data": "Real + Synthetic",
+      "Accuracy": 0.8225,
+      "Precision": 0.7434,
+      "Recall (Sensitivity)": 0.5405,
+      "Specificity": 0.9293,
+      "F1": 0.6259,
+      "ROC AUC": 0.8817
+    },
+    {
+      "Model": "AdaBoost",
+      "Training data": "Real + Synthetic",
+      "Accuracy": 0.8245,
+      "Precision": 0.7182,
+      "Recall (Sensitivity)": 0.5942,
+      "Specificity": 0.9117,
+      "F1": 0.6504,
+      "ROC AUC": 0.8835
+    }
+  ],
+  "models": {
+    "Random Forest | Real": {
+      "file": "random_forest_real.pkl",
+      "algorithm": "Random Forest",
+      "training_data": "Real",
+      "metrics": {
+        "Accuracy": 0.8236,
+        "Precision": 0.7436,
+        "Recall (Sensitivity)": 0.5464,
+        "Specificity": 0.9286,
+        "F1": 0.6299,
+        "ROC AUC": 0.8826
+      },
+      "confusion": {
+        "TP": 2595,
+        "FP": 895,
+        "FN": 2154,
+        "TN": 11643
+      },
+      "top_features": [
+        {
+          "Feature": "lead_time",
+          "Importance": 0.1595
+        },
+        {
+          "Feature": "total_of_special_requests",
+          "Importance": 0.1048
+        },
+        {
+          "Feature": "country_PRT",
+          "Importance": 0.0952
+        },
+        {
+          "Feature": "required_car_parking_spaces",
+          "Importance": 0.0677
+        },
+        {
+          "Feature": "adr",
+          "Importance": 0.0658
+        },
+        {
+          "Feature": "market_segment_Online TA",
+          "Importance": 0.0656
+        },
+        {
+          "Feature": "deposit_type_Non Refund",
+          "Importance": 0.036
+        },
+        {
+          "Feature": "market_segment_Offline TA/TO",
+          "Importance": 0.0344
+        },
+        {
+          "Feature": "previous_cancellations",
+          "Importance": 0.0344
+        },
+        {
+          "Feature": "customer_type_Transient",
+          "Importance": 0.0311
+        }
+      ]
+    },
+    "AdaBoost | Real": {
+      "file": "adaboost_real.pkl",
+      "algorithm": "AdaBoost",
+      "training_data": "Real",
+      "metrics": {
+        "Accuracy": 0.8252,
+        "Precision": 0.7124,
+        "Recall (Sensitivity)": 0.6102,
+        "Specificity": 0.9067,
+        "F1": 0.6574,
+        "ROC AUC": 0.8821
+      },
+      "confusion": {
+        "TP": 2898,
+        "FP": 1170,
+        "FN": 1851,
+        "TN": 11368
+      },
+      "top_features": [
+        {
+          "Feature": "lead_time",
+          "Importance": 0.1271
+        },
+        {
+          "Feature": "required_car_parking_spaces",
+          "Importance": 0.1105
+        },
+        {
+          "Feature": "adr",
+          "Importance": 0.1092
+        },
+        {
+          "Feature": "country_PRT",
+          "Importance": 0.0797
+        },
+        {
+          "Feature": "stays_in_week_nights",
+          "Importance": 0.0455
+        },
+        {
+          "Feature": "total_of_special_requests",
+          "Importance": 0.0388
+        },
+        {
+          "Feature": "market_segment_Online TA",
+          "Importance": 0.037
+        },
+        {
+          "Feature": "market_segment_Offline TA/TO",
+          "Importance": 0.0348
+        },
+        {
+          "Feature": "stays_in_weekend_nights",
+          "Importance": 0.0278
+        },
+        {
+          "Feature": "booking_changes",
+          "Importance": 0.0219
+        }
+      ]
+    },
+    "Random Forest | Synthetic": {
+      "file": "random_forest_synthetic.pkl",
+      "algorithm": "Random Forest",
+      "training_data": "Synthetic",
+      "metrics": {
+        "Accuracy": 0.7255,
+        "Precision": 1.0,
+        "Recall (Sensitivity)": 0.0008,
+        "Specificity": 1.0,
+        "F1": 0.0017,
+        "ROC AUC": 0.6521
+      },
+      "confusion": {
+        "TP": 4,
+        "FP": 0,
+        "FN": 4745,
+        "TN": 12538
+      },
+      "top_features": [
+        {
+          "Feature": "lead_time",
+          "Importance": 0.1487
+        },
+        {
+          "Feature": "adr",
+          "Importance": 0.1301
+        },
+        {
+          "Feature": "days_in_waiting_list",
+          "Importance": 0.1111
+        },
+        {
+          "Feature": "stays_in_week_nights",
+          "Importance": 0.0521
+        },
+        {
+          "Feature": "previous_bookings_not_canceled",
+          "Importance": 0.05
+        },
+        {
+          "Feature": "previous_cancellations",
+          "Importance": 0.0349
+        },
+        {
+          "Feature": "stays_in_weekend_nights",
+          "Importance": 0.0348
+        },
+        {
+          "Feature": "total_of_special_requests",
+          "Importance": 0.0321
+        },
+        {
+          "Feature": "adults",
+          "Importance": 0.0195
+        },
+        {
+          "Feature": "hotel",
+          "Importance": 0.0165
+        }
+      ]
+    },
+    "AdaBoost | Synthetic": {
+      "file": "adaboost_synthetic.pkl",
+      "algorithm": "AdaBoost",
+      "training_data": "Synthetic",
+      "metrics": {
+        "Accuracy": 0.7053,
+        "Precision": 0.3064,
+        "Recall (Sensitivity)": 0.0575,
+        "Specificity": 0.9507,
+        "F1": 0.0968,
+        "ROC AUC": 0.5663
+      },
+      "confusion": {
+        "TP": 273,
+        "FP": 618,
+        "FN": 4476,
+        "TN": 11920
+      },
+      "top_features": [
+        {
+          "Feature": "adr",
+          "Importance": 0.1396
+        },
+        {
+          "Feature": "lead_time",
+          "Importance": 0.1293
+        },
+        {
+          "Feature": "days_in_waiting_list",
+          "Importance": 0.125
+        },
+        {
+          "Feature": "stays_in_week_nights",
+          "Importance": 0.0555
+        },
+        {
+          "Feature": "previous_bookings_not_canceled",
+          "Importance": 0.0487
+        },
+        {
+          "Feature": "stays_in_weekend_nights",
+          "Importance": 0.0366
+        },
+        {
+          "Feature": "total_of_special_requests",
+          "Importance": 0.0328
+        },
+        {
+          "Feature": "previous_cancellations",
+          "Importance": 0.0303
+        },
+        {
+          "Feature": "adults",
+          "Importance": 0.0209
+        },
+        {
+          "Feature": "hotel",
+          "Importance": 0.0196
+        }
+      ]
+    },
+    "Random Forest | Real + Synthetic": {
+      "file": "random_forest_real_plus_synthetic.pkl",
+      "algorithm": "Random Forest",
+      "training_data": "Real + Synthetic",
+      "metrics": {
+        "Accuracy": 0.8225,
+        "Precision": 0.7434,
+        "Recall (Sensitivity)": 0.5405,
+        "Specificity": 0.9293,
+        "F1": 0.6259,
+        "ROC AUC": 0.8817
+      },
+      "confusion": {
+        "TP": 2567,
+        "FP": 886,
+        "FN": 2182,
+        "TN": 11652
+      },
+      "top_features": [
+        {
+          "Feature": "lead_time",
+          "Importance": 0.1543
+        },
+        {
+          "Feature": "total_of_special_requests",
+          "Importance": 0.083
+        },
+        {
+          "Feature": "country_PRT",
+          "Importance": 0.075
+        },
+        {
+          "Feature": "adr",
+          "Importance": 0.074
+        },
+        {
+          "Feature": "required_car_parking_spaces",
+          "Importance": 0.0528
+        },
+        {
+          "Feature": "previous_cancellations",
+          "Importance": 0.0414
+        },
+        {
+          "Feature": "days_in_waiting_list",
+          "Importance": 0.0411
+        },
+        {
+          "Feature": "market_segment_Online TA",
+          "Importance": 0.041
+        },
+        {
+          "Feature": "booking_changes",
+          "Importance": 0.0381
+        },
+        {
+          "Feature": "previous_bookings_not_canceled",
+          "Importance": 0.0379
+        }
+      ]
+    },
+    "AdaBoost | Real + Synthetic": {
+      "file": "adaboost_real_plus_synthetic.pkl",
+      "algorithm": "AdaBoost",
+      "training_data": "Real + Synthetic",
+      "metrics": {
+        "Accuracy": 0.8245,
+        "Precision": 0.7182,
+        "Recall (Sensitivity)": 0.5942,
+        "Specificity": 0.9117,
+        "F1": 0.6504,
+        "ROC AUC": 0.8835
+      },
+      "confusion": {
+        "TP": 2822,
+        "FP": 1107,
+        "FN": 1927,
+        "TN": 11431
+      },
+      "top_features": [
+        {
+          "Feature": "lead_time",
+          "Importance": 0.1302
+        },
+        {
+          "Feature": "adr",
+          "Importance": 0.1188
+        },
+        {
+          "Feature": "required_car_parking_spaces",
+          "Importance": 0.0635
+        },
+        {
+          "Feature": "country_PRT",
+          "Importance": 0.0519
+        },
+        {
+          "Feature": "days_in_waiting_list",
+          "Importance": 0.0511
+        },
+        {
+          "Feature": "stays_in_week_nights",
+          "Importance": 0.0491
+        },
+        {
+          "Feature": "previous_cancellations",
+          "Importance": 0.037
+        },
+        {
+          "Feature": "total_of_special_requests",
+          "Importance": 0.037
+        },
+        {
+          "Feature": "previous_bookings_not_canceled",
+          "Importance": 0.0363
+        },
+        {
+          "Feature": "stays_in_weekend_nights",
+          "Importance": 0.0309
+        }
+      ]
+    }
+  }
 }
