@@ -1,0 +1,122 @@
+{
+  "model_name": "AdaBoost (trained on real data)",
+  "metrics": {
+    "Accuracy": 0.8252,
+    "Precision": 0.7124,
+    "Recall (Sensitivity)": 0.6102,
+    "Specificity": 0.9067,
+    "F1": 0.6574,
+    "ROC AUC": 0.8821
+  },
+  "confusion": {
+    "TP": 2898,
+    "FP": 1170,
+    "FN": 1851,
+    "TN": 11368
+  },
+  "test_rows": 17287,
+  "comparison": [
+    {
+      "Model": "Random Forest",
+      "Training data": "Real",
+      "Accuracy": 0.8236,
+      "Recall (Sensitivity)": 0.5464,
+      "F1": 0.6299,
+      "ROC AUC": 0.8826
+    },
+    {
+      "Model": "AdaBoost",
+      "Training data": "Real",
+      "Accuracy": 0.8252,
+      "Recall (Sensitivity)": 0.6102,
+      "F1": 0.6574,
+      "ROC AUC": 0.8821
+    },
+    {
+      "Model": "Random Forest",
+      "Training data": "Synthetic",
+      "Accuracy": 0.7255,
+      "Recall (Sensitivity)": 0.0008,
+      "F1": 0.0017,
+      "ROC AUC": 0.6521
+    },
+    {
+      "Model": "AdaBoost",
+      "Training data": "Synthetic",
+      "Accuracy": 0.7053,
+      "Recall (Sensitivity)": 0.0575,
+      "F1": 0.0968,
+      "ROC AUC": 0.5663
+    },
+    {
+      "Model": "Random Forest",
+      "Training data": "Real + Synthetic",
+      "Accuracy": 0.8225,
+      "Recall (Sensitivity)": 0.5405,
+      "F1": 0.6259,
+      "ROC AUC": 0.8817
+    },
+    {
+      "Model": "AdaBoost",
+      "Training data": "Real + Synthetic",
+      "Accuracy": 0.8245,
+      "Recall (Sensitivity)": 0.5942,
+      "F1": 0.6504,
+      "ROC AUC": 0.8835
+    }
+  ],
+  "top_features": [
+    {
+      "Feature": "lead_time",
+      "Importance": 0.1271
+    },
+    {
+      "Feature": "required_car_parking_spaces",
+      "Importance": 0.1105
+    },
+    {
+      "Feature": "adr",
+      "Importance": 0.1092
+    },
+    {
+      "Feature": "country_PRT",
+      "Importance": 0.0797
+    },
+    {
+      "Feature": "stays_in_week_nights",
+      "Importance": 0.0455
+    },
+    {
+      "Feature": "total_of_special_requests",
+      "Importance": 0.0388
+    },
+    {
+      "Feature": "market_segment_Online TA",
+      "Importance": 0.037
+    },
+    {
+      "Feature": "market_segment_Offline TA/TO",
+      "Importance": 0.0348
+    },
+    {
+      "Feature": "stays_in_weekend_nights",
+      "Importance": 0.0278
+    },
+    {
+      "Feature": "booking_changes",
+      "Importance": 0.0219
+    }
+  ],
+  "top_countries": [
+    "PRT",
+    "GBR",
+    "FRA",
+    "ESP",
+    "DEU",
+    "ITA",
+    "IRL",
+    "BEL",
+    "BRA",
+    "NLD"
+  ]
+}
